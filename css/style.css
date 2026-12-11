@@ -567,7 +567,7 @@ img {
 
 .hero-image-wrapper {
   position: relative;
-  width: 370px;
+  width: 480px;
   max-width: 100%;
   z-index: 2;
   display: flex;
@@ -577,7 +577,7 @@ img {
 .hero-person-img {
   width: 100%;
   height: auto;
-  max-height: 520px;
+  max-height: 650px;
   object-fit: cover;
   object-position: top center;
   /* Gradient fade at the bottom to blend with background */
