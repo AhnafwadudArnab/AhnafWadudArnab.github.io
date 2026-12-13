@@ -18,6 +18,11 @@
   --border-subtle: #1f232d;
   --border-hover: rgba(255, 87, 34, 0.45);
   
+    /* HackerRank Rank Colors */
+    --hr-rank-bg: #0d1117;
+    --hr-rank-border: #306e2f;
+    --hr-rank-text: #3eb951;
+
   /* Vibrant Neon Orange Accent */
   --accent-orange: #ff5722;
   --accent-orange-hover: #ff7043;
@@ -368,9 +373,9 @@ img {
 
 .hero-grid {
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
+  grid-template-columns: 1.1fr 0.9fr;
   align-items: center;
-  gap: 3rem;
+  gap: 2.5rem;
   position: relative;
 }
 
@@ -553,10 +558,10 @@ img {
 /* Angular Orange Geometric Ribbon / Slash Backdrop */
 .hero-orange-polygon {
   position: absolute;
-  top: 5%;
-  right: 8%;
-  width: 270px;
-  height: 480px;
+  top: 4%;
+  right: 10%;
+  width: 260px;
+  height: 440px;
   background: linear-gradient(135deg, #ff7a3d 0%, #ff5722 60%, #e64a19 100%);
   clip-path: polygon(32% 0%, 100% 0%, 68% 100%, 0% 100%);
   z-index: 1;
@@ -567,8 +572,8 @@ img {
 
 .hero-image-wrapper {
   position: relative;
-  width: 480px;
-  max-width: 100%;
+  width: 100%;
+  max-width: 440px;
   z-index: 2;
   display: flex;
   justify-content: center;
@@ -2107,6 +2112,62 @@ textarea.form-input {
 .coding-profile-desc {
   font-size: 0.78rem;
   color: var(--text-muted);
+}
+
+/* LeetCode Rank Badge */
+.coding-profile-rank {
+  margin-top: 0.4rem;
+  font-size: 0.72rem;
+}
+
+.rank-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.2rem 0.6rem;
+  background: rgba(255, 87, 34, 0.15);
+  border: 1px solid var(--accent-orange);
+  border-radius: var(--radius-sm);
+  color: var(--accent-orange);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.rank-value {
+  display: inline-block;
+  color: var(--text-white);
+  font-family: var(--font-code);
+}
+
+.rank-no-data {
+  color: var(--text-muted);
+  font-size: 0.72rem;
+}
+
+.rank-error {
+  color: #ffa116;
+  font-size: 0.72rem;
+}
+
+/* HackerRank Rank Badge */
+.hr-rank-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.2rem 0.6rem;
+  background: var(--hr-rank-bg);
+  border: 1px solid var(--hr-rank-border);
+  border-radius: var(--radius-sm);
+  color: var(--hr-rank-text);
+  font-weight: 600;
+  white-space: nowrap;
+  font-size: 0.72rem;
+}
+
+.hr-rank-value {
+  display: inline-block;
+  color: var(--text-white);
+  font-family: var(--font-code);
 }
 
 /* ==========================================================================

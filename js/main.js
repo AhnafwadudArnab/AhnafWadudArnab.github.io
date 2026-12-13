@@ -282,4 +282,82 @@ ${msgVal}
       }
     });
   }
+
+  // 8. LeetCode Rank Fetcher
+  const fetchLeetCodeRank = async () => {
+    const rankBadge = document.getElementById('leetcode-rank');
+    if (!rankBadge) return;
+
+    const username = 'ahnaf_roz7';
+    const endpoints = [
+      `https://alfa-leetcode-api.onrender.com/userProfile/${username}`,
+      `https://leetcode-api-faisalshohag.vercel.app/${username}`,
+      `https://alfa-leetcode-api.onrender.com/${username}`
+    ];
+
+    for (const url of endpoints) {
+      try {
+        const response = await fetch(url);
+        if (!response.ok) continue;
+        const data = await response.json();
+
+        const rank = data.ranking || data.globalRanking;
+        const totalSolved = data.totalSolved || (data.matchedUserStats && data.matchedUserStats.acSubmissionNum && data.matchedUserStats.acSubmissionNum[0] ? data.matchedUserStats.acSubmissionNum[0].count : null);
+
+        if (rank || totalSolved) {
+          let text = '';
+          if (rank) {
+            text += `#${Number(rank).toLocaleString()}`;
+          }
+          if (totalSolved) {
+            text += text ? ` &bull; ${totalSolved} Solved` : `${totalSolved} Solved`;
+          }
+          rankBadge.innerHTML = `<span class="rank-value">${text}</span>`;
+          return;
+        }
+      } catch (error) {
+        // Continue to next endpoint
+      }
+    }
+
+    // Static fallback if APIs are unreachable
+    rankBadge.innerHTML = '<span class="rank-value">#1,203,076 &bull; 163 Solved</span>';
+  };
+
+  // 9. HackerRank Rank Fetcher
+  const fetchHackerRankRank = async () => {
+    const rankBadge = document.getElementById('hackerrank-rank');
+    if (!rankBadge) return;
+
+    const username = 'ahnafwadudarnob';
+    const url = `https://hackerrank-stats.tashif.codes/${username}`;
+
+    try {
+      const response = await fetch(url);
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const json = await response.json();
+
+      if (json.status === 'success' && json.data) {
+        const { rank, totalSolved, currentRating, badgesCount } = json.data;
+        let text = '';
+        if (rank)                 text += `Rank: ${rank}`;
+        if (totalSolved > 0)     text += text ? ` &bull; ${totalSolved} Solved` : `${totalSolved} Solved`;
+        if (currentRating != null) text += text ? ` &bull; Rating: ${currentRating}` : `Rating: ${currentRating}`;
+        if (badgesCount > 0)     text += text ? ` &bull; ${badgesCount} Badges` : `${badgesCount} Badges`;
+
+        if (text) {
+          rankBadge.innerHTML = `<span class="hr-rank-badge"><span class="hr-rank-value">${text}</span></span>`;
+          return;
+        }
+      }
+    } catch (e) {
+      // API unreachable or error — fall through to static fallback
+    }
+
+    // Static fallback if APIs are unreachable or return empty data
+    rankBadge.innerHTML = '<span class="hr-rank-badge"><span class="hr-rank-value">Rank: O(2N) &bull; 134 Solved</span></span>';
+  };
+
+  fetchLeetCodeRank();
+  fetchHackerRankRank();
 });
