@@ -312,7 +312,7 @@ ${msgVal}
           if (totalSolved) {
             text += text ? ` &bull; ${totalSolved} Solved` : `${totalSolved} Solved`;
           }
-          rankBadge.innerHTML = `<span class="rank-value">${text}</span>`;
+          rankBadge.innerHTML = `<span class="rank-badge"><span class="rank-value">${text}</span></span>`;
           return;
         }
       } catch (error) {
@@ -321,7 +321,7 @@ ${msgVal}
     }
 
     // Static fallback if APIs are unreachable
-    rankBadge.innerHTML = '<span class="rank-value">#1,203,076 &bull; 163 Solved</span>';
+    rankBadge.innerHTML = '<span class="rank-badge"><span class="rank-value">#1,203,076 &bull; 163 Solved</span></span>';
   };
 
   // 9. HackerRank Rank Fetcher

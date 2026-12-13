@@ -2121,15 +2121,18 @@ textarea.form-input {
 }
 
 .rank-badge {
-  display: inline-flex;
+  display: flex;
   align-items: center;
+  justify-content: center;
   gap: 0.4rem;
-  padding: 0.2rem 0.6rem;
-  background: rgba(255, 87, 34, 0.15);
+  width: 100%;
+  padding: 0.35rem 0.6rem;
+  background: rgba(255, 87, 34, 0.12);
   border: 1px solid var(--accent-orange);
   border-radius: var(--radius-sm);
   color: var(--accent-orange);
   font-weight: 600;
+  font-size: 0.72rem;
   white-space: nowrap;
 }
 
@@ -2151,10 +2154,12 @@ textarea.form-input {
 
 /* HackerRank Rank Badge */
 .hr-rank-badge {
-  display: inline-flex;
+  display: flex;
   align-items: center;
+  justify-content: center;
   gap: 0.4rem;
-  padding: 0.2rem 0.6rem;
+  width: 100%;
+  padding: 0.35rem 0.6rem;
   background: var(--hr-rank-bg);
   border: 1px solid var(--hr-rank-border);
   border-radius: var(--radius-sm);
