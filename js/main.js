@@ -358,6 +358,25 @@ ${msgVal}
     rankBadge.innerHTML = '<span class="hr-rank-badge"><span class="hr-rank-value">Rank: O(2N) &bull; 134 Solved</span></span>';
   };
 
+  // 10. GitHub Repo Count Fetcher
+  const fetchGithubRepoCount = async () => {
+    const descEl = document.getElementById('github-repo-count');
+    if (!descEl) return;
+
+    try {
+      const response = await fetch('https://api.github.com/users/AhnafwadudArnab');
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const data = await response.json();
+
+      if (typeof data.public_repos === 'number') {
+        descEl.innerHTML = `@AhnafwadudArnab &bull; ${data.public_repos} Repos`;
+      }
+    } catch (e) {
+      // API unreachable or rate-limited — keep the static fallback text
+    }
+  };
+
   fetchLeetCodeRank();
   fetchHackerRankRank();
+  fetchGithubRepoCount();
 });
