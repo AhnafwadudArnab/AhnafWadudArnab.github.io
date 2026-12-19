@@ -307,7 +307,7 @@ ${msgVal}
         if (rank || totalSolved) {
           let text = '';
           if (rank) {
-            text += `#${Number(rank).toLocaleString()}`;
+            text += `Rank ${Number(rank).toLocaleString()}`;
           }
           if (totalSolved) {
             text += text ? ` &bull; ${totalSolved} Solved` : `${totalSolved} Solved`;
@@ -321,7 +321,7 @@ ${msgVal}
     }
 
     // Static fallback if APIs are unreachable
-    rankBadge.innerHTML = '<span class="rank-badge"><span class="rank-value">#1,203,076 &bull; 163 Solved</span></span>';
+    rankBadge.innerHTML = '<span class="rank-badge"><span class="rank-value">Rank 1,203,076 &bull; 163 Solved</span></span>';
   };
 
   // 9. HackerRank Rank Fetcher
